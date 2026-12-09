@@ -23,7 +23,9 @@
 	},
 	"ui": {
 		"header": {
-			"cta": "WhatsApp"
+			"cta": "WhatsApp",
+			"openMenu": "Abrir menú de navegación",
+			"closeMenu": "Cerrar menú de navegación"
 		},
 		"footer": {
 			"explore": "Explorar",

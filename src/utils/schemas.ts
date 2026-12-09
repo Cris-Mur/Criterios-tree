@@ -128,6 +128,20 @@ export const NavigationSchema = z.object({
 		slogan: z.string(),
 		author: z.string(),
 		authorUrl: z.string().url()
+	}),
+	ui: z.object({
+		header: z.object({
+			cta: z.string(),
+			openMenu: z.string(),
+			closeMenu: z.string()
+		}),
+		footer: z.object({
+			explore: z.string(),
+			connect: z.string(),
+			rights: z.string(),
+			legal: z.string(),
+			builtWith: z.string()
+		})
 	})
 });
 
