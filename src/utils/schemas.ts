@@ -38,7 +38,15 @@ export const StoreSchema = z.array(
 		/** Indica si es una tienda exclusivamente online. */
 		isDigital: z.boolean(),
 		/** Teléfono de contacto. */
-		phone: z.string()
+		phone: z.string(),
+		/** Nombre del archivo de logo ubicado en `src/assets/stores/`. */
+		logo: z.string().optional(),
+		/** Enlaces a redes sociales del punto de venta. */
+		social: z
+			.object({
+				instagram: z.string().url().optional()
+			})
+			.optional()
 	})
 );
 

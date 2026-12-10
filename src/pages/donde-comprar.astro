@@ -1,16 +1,68 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import SectionContainer from "@components/layout/SectionContainer.astro";
 import PageHeader from "@components/layout/PageHeader.astro";
 import Button from "@components/ui/Button.astro";
+import Icon from "@components/ui/Icon.astro";
 import stores from "@data/stores.json";
 import siteData from "@data/site.json";
 import storesUI from "@data/ui/stores.json";
 import bgStores from "@assets/gallery/9.webp";
+import brandLogo from "@assets/branding/logo.png";
 import "@styles/pages/stores.css";
+
+interface StoreItem {
+	id: string;
+	name: string;
+	address: string;
+	mapLink: string;
+	hours: string;
+	isDigital: boolean;
+	phone: string;
+	logo?: string;
+	social?: {
+		instagram?: string;
+	};
+}
 
 const { title, description } = siteData.seo.tiendas;
 const { labels } = storesUI;
+
+const storeLogos = import.meta.glob<{ default: ImageMetadata }>(
+	"/src/assets/stores/*.{jpg,jpeg,png,webp,svg}",
+	{ eager: true }
+);
+
+/**
+ * Resolves the local logo ImageMetadata for a store, falling back to the brand logo for digital channels.
+ */
+const getStoreLogo = (store: StoreItem): ImageMetadata | null => {
+	if (store.logo) {
+		const logoModule = storeLogos[`/src/assets/stores/${store.logo}`];
+		if (logoModule) return logoModule.default;
+	}
+	if (store.isDigital) return brandLogo;
+	return null;
+};
+
+/**
+ * Builds up to 2 uppercase initials for stores without a logo asset yet.
+ */
+const getStoreInitials = (name: string): string =>
+	name
+		.split(/\s+/)
+		.filter((part) => /[a-zA-ZÀ-ÿ0-9]/.test(part))
+		.slice(0, 2)
+		.map((part) => part[0].toUpperCase())
+		.join("");
+
+const storeCards = (stores as StoreItem[]).map((store) => ({
+	store,
+	logoImage: getStoreLogo(store),
+	instagramUrl: store.social?.instagram
+}));
 ---
 
 <BaseLayout title={title} description={description}>
@@ -24,39 +76,86 @@ const { labels } = storesUI;
 		<SectionContainer variant="stardust">
 			<div class="stores-grid">
 				{
-					stores.map((store) => (
+					storeCards.map(({ store, logoImage, instagramUrl }) => (
 						<article class="store-card luxury-border js-reveal">
-							<header class="store-card__header">
+							<div class:list={["store-card__hero", { "store-card__hero--fallback": !logoImage }]}>
+								{logoImage && (
+									<Image
+										src={logoImage}
+										alt=""
+										aria-hidden="true"
+										width={150}
+										height={150}
+										class="store-card__hero-backdrop"
+									/>
+								)}
+								<div class="store-card__hero-overlay" aria-hidden="true" />
+
 								<span class="store-card__badge">
 									{store.isDigital ? labels.digital : labels.physical}
 								</span>
-								<h2 class="text-glow">{store.name}</h2>
-							</header>
 
-							<ul class="store-card__details">
-								<li>
-									<span>{labels.location}</span>
-									<span>{store.address}</span>
-								</li>
-								<li>
-									<span>{labels.hours}</span>
-									<span>{store.hours}</span>
-								</li>
-								<li>
-									<span>{labels.contact}</span>
-									<span>{store.phone}</span>
-								</li>
-							</ul>
-
-							<div class="store-card__actions">
-								<Button
-									href={store.mapLink}
-									variant={store.isDigital ? "solid" : "outline"}
-									target="_blank"
-									class="store-card__btn"
+								<div
+									class:list={["store-card__logo", { "store-card__logo--fallback": !logoImage }]}
 								>
-									{store.isDigital ? labels.ctaDigital : labels.ctaPhysical}
-								</Button>
+									{logoImage ? (
+										<Image
+											src={logoImage}
+											alt={`Logo de ${store.name}`}
+											width={120}
+											height={120}
+											class="store-card__logo-img"
+										/>
+									) : (
+										<span aria-hidden="true">{getStoreInitials(store.name)}</span>
+									)}
+								</div>
+							</div>
+
+							<div class="store-card__body">
+								<header class="store-card__header">
+									<h2 class="text-glow">{store.name}</h2>
+								</header>
+
+								<ul class="store-card__details">
+									<li>
+										<span>{labels.location}</span>
+										<span>{store.address}</span>
+									</li>
+									<li>
+										<span>{labels.hours}</span>
+										<span>{store.hours}</span>
+									</li>
+									<li>
+										<span>{labels.contact}</span>
+										<span>{store.phone}</span>
+									</li>
+								</ul>
+
+								<div class="store-card__actions">
+									<Button
+										href={store.mapLink}
+										variant={store.isDigital ? "solid" : "outline"}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="store-card__btn"
+									>
+										{store.isDigital ? labels.ctaDigital : labels.ctaPhysical}
+									</Button>
+
+									{instagramUrl && (
+										<a
+											href={instagramUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="store-card__social-link"
+											aria-label={`${labels.instagram} de ${store.name}`}
+											title={`${labels.instagram} de ${store.name}`}
+										>
+											<Icon name="instagram_line" width={20} height={20} />
+										</a>
+									)}
+								</div>
 							</div>
 						</article>
 					))

@@ -1,12 +1,99 @@
 [
 	{
-		"id": "tienda-principal",
-		"name": "Criterios Tree - Boutique",
-		"address": "Calle de los Sabores 123, Bogotá",
-		"mapLink": "https://maps.google.com/?q=Bogota",
-		"hours": "Lun - Sáb: 9am - 7pm",
+		"id": "como-juana-chapinero",
+		"name": "Como Juana - Coworking",
+		"address": "Cra 13a # 77a-38, Chapinero, Bogotá",
+		"mapLink": "https://www.google.com/maps/search/?api=1&query=Cra+13a+%23+77a-38+Chapinero+Bogota",
+		"hours": "Lun - Vie: 10am - 7pm",
 		"isDigital": false,
-		"phone": "+57 320 872 2922"
+		"phone": "Por confirmar",
+		"logo": "como-juana.jpg",
+		"social": {
+			"instagram": "https://www.instagram.com/thecomojuanaworld/"
+		}
+	},
+	{
+		"id": "canna-club-centro",
+		"name": "Canna Club - Smoking Shop (Centro)",
+		"address": "Centro, Bogotá",
+		"mapLink": "https://www.google.com/maps/search/?api=1&query=Canna+Club+Centro+Bogota",
+		"hours": "Lun - Dom: 11am - 7pm",
+		"isDigital": false,
+		"phone": "+57 322 399 1442",
+		"logo": "canna-club.jpg",
+		"social": {
+			"instagram": "https://www.instagram.com/canna.club420/"
+		}
+	},
+	{
+		"id": "canna-club-candelaria",
+		"name": "Canna Club - Candelaria Centro Cultural",
+		"address": "Candelaria Centro Cultural, Bogotá",
+		"mapLink": "https://www.google.com/maps/search/?api=1&query=Canna+Club+Candelaria+Centro+Cultural+Bogota",
+		"hours": "Lun - Dom: 11am - 7pm",
+		"isDigital": false,
+		"phone": "+57 322 399 1442",
+		"logo": "canna-club.jpg",
+		"social": {
+			"instagram": "https://www.instagram.com/canna.club420/"
+		}
+	},
+	{
+		"id": "canna-club-colina-campestre",
+		"name": "Canna Club - Colina Campestre",
+		"address": "Colina Campestre, Bogotá",
+		"mapLink": "https://www.google.com/maps/search/?api=1&query=Canna+Club+Colina+Campestre+Bogota",
+		"hours": "Lun - Dom: 11am - 7pm",
+		"isDigital": false,
+		"phone": "+57 322 399 1442",
+		"logo": "canna-club.jpg",
+		"social": {
+			"instagram": "https://www.instagram.com/canna.club420/"
+		}
+	},
+	{
+		"id": "mozzarella-original-cream-teusaquillo",
+		"name": "Mozzarella Original Cream",
+		"address": "Cra 7 # 47-55, Teusaquillo, Bogotá",
+		"mapLink": "https://www.google.com/maps/search/?api=1&query=Cra+7+%23+47-55+Teusaquillo+Bogota",
+		"hours": "Lun - Mié: 10am - 9pm | Jue - Sáb: 10am - 11pm | Dom y Fest: 10am - 8pm",
+		"isDigital": false,
+		"phone": "+57 302 117 1028",
+		"logo": "mozzarella-original-cream.jpg",
+		"social": {
+			"instagram": "https://www.instagram.com/mozzarellaoriginalcream/"
+		}
+	},
+	{
+		"id": "capital-high-usaquen",
+		"name": "Capital High",
+		"address": "Calle 122 # 19-49, Local 09, Usaquén, Bogotá",
+		"mapLink": "https://www.google.com/maps/search/?api=1&query=Calle+122+%23+19-49+Usaquen+Bogota",
+		"hours": "Lun - Sáb: 10am - 6pm",
+		"isDigital": false,
+		"phone": "+57 323 840 6221",
+		"logo": "capital-high.jpg",
+		"social": {
+			"instagram": "https://www.instagram.com/capitalhigh.bta/"
+		}
+	},
+	{
+		"id": "lucky-five-usaquen",
+		"name": "Lucky Five",
+		"address": "Cra 7 # 120a-35, Segundo Piso, Usaquén, Bogotá",
+		"mapLink": "https://www.google.com/maps/search/?api=1&query=Cra+7+%23+120a-35+Usaquen+Bogota",
+		"hours": "Lun - Sáb: 10am - 7pm",
+		"isDigital": false,
+		"phone": "+57 302 536 2650"
+	},
+	{
+		"id": "mercury-tattoo-tunal",
+		"name": "Mercury Tattoo",
+		"address": "CC Ciudad Tunal, Local 2006, Tunal, Bogotá",
+		"mapLink": "https://www.google.com/maps/search/?api=1&query=Centro+Comercial+Ciudad+Tunal+Bogota",
+		"hours": "Lun - Dom: 10am - 7pm",
+		"isDigital": false,
+		"phone": "+57 300 587 8380"
 	},
 	{
 		"id": "tienda-virtual",
@@ -15,6 +102,9 @@
 		"mapLink": "https://wa.me/573208722922",
 		"hours": "Todos los días: 8am - 9pm",
 		"isDigital": true,
-		"phone": "+57 320 872 2922"
+		"phone": "+57 320 872 2922",
+		"social": {
+			"instagram": "https://www.instagram.com/criterios._/"
+		}
 	}
 ]

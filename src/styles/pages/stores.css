@@ -7,32 +7,137 @@
 
 .store-card {
 	background: rgba(255, 255, 255, 0.03);
-	padding: var(--space-lg);
+	backdrop-filter: blur(10px);
 	border-radius: 12px;
+	overflow: hidden;
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-md);
+	height: 100%;
 	transition: var(--transition-smooth);
 }
 
 .store-card:hover {
 	background: rgba(255, 255, 255, 0.06);
 	transform: translateY(-5px);
+	box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
 }
 
-.store-card__header h2 {
-	font-size: 1.5rem;
-	margin-bottom: 4px;
+.store-card__hero {
+	position: relative;
+	height: 196px;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: radial-gradient(
+		circle at 50% 40%,
+		rgba(212, 175, 55, 0.18),
+		rgba(10, 10, 14, 0.92) 72%
+	);
+	border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.store-card__hero-backdrop {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: blur(22px) brightness(0.45) saturate(1.25);
+	transform: scale(1.25);
+	transition: transform 0.6s ease;
+	pointer-events: none;
+}
+
+.store-card:hover .store-card__hero-backdrop {
+	transform: scale(1.32);
+}
+
+.store-card__hero-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		180deg,
+		rgba(8, 8, 12, 0.18) 0%,
+		rgba(8, 8, 12, 0.35) 55%,
+		rgba(8, 8, 12, 0.78) 100%
+	);
+	pointer-events: none;
+}
+
+.store-card__logo {
+	position: relative;
+	z-index: 2;
+	width: 118px;
+	height: 118px;
+	border-radius: 50%;
+	overflow: hidden;
+	border: 2px solid rgba(212, 175, 55, 0.65);
+	background: rgba(8, 8, 12, 0.75);
+	box-shadow:
+		0 12px 28px rgba(0, 0, 0, 0.55),
+		0 0 24px rgba(212, 175, 55, 0.18);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition:
+		transform 0.45s ease,
+		border-color 0.45s ease,
+		box-shadow 0.45s ease;
+}
+
+.store-card:hover .store-card__logo {
+	transform: scale(1.06);
+	border-color: var(--color-gold);
+	box-shadow:
+		0 16px 32px rgba(0, 0, 0, 0.65),
+		0 0 32px rgba(212, 175, 55, 0.3);
+}
+
+.store-card__logo-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.store-card__logo--fallback {
+	font-family: var(--font-heading);
+	font-size: 2rem;
+	font-weight: 600;
+	letter-spacing: 2px;
+	color: var(--color-gold);
+	background: radial-gradient(circle at 35% 30%, rgba(212, 175, 55, 0.22), rgba(10, 10, 14, 0.9));
 }
 
 .store-card__badge {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 3;
 	font-size: 0.7rem;
 	text-transform: uppercase;
 	letter-spacing: 1px;
 	color: var(--color-gold);
-	border: 1px solid var(--color-gold);
-	padding: 2px 8px;
-	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.72);
+	backdrop-filter: blur(8px);
+	border: 1px solid rgba(212, 175, 55, 0.65);
+	padding: 3px 10px;
+	border-radius: 999px;
+}
+
+.store-card__body {
+	padding: var(--space-lg);
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+}
+
+.store-card__header h2 {
+	font-size: 1.35rem;
+	line-height: 1.25;
+	margin: 0;
 }
 
 .store-card__details {
@@ -63,4 +168,33 @@
 	margin-top: auto;
 	padding-top: var(--space-md);
 	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.store-card__btn {
+	flex: 1;
+	text-align: center;
+}
+
+.store-card__social-link {
+	width: 44px;
+	height: 44px;
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+	border: 1px solid rgba(212, 175, 55, 0.45);
+	color: var(--color-gold);
+	background: rgba(212, 175, 55, 0.05);
+	transition: var(--transition-smooth);
+}
+
+.store-card__social-link:hover,
+.store-card__social-link:focus-visible {
+	background: rgba(212, 175, 55, 0.18);
+	border-color: var(--color-gold);
+	transform: translateY(-2px);
 }
