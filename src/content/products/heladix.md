@@ -1,8 +1,8 @@
 ---
 title: "Heladix Galáctico"
-description: "Frío que despierta los sentidos. Una selección de sabores vibrantes como Gulupa Intensa y Mango Banano, creados para elevar tu frecuencia espiritual."
+description: "Frío que despierta los sentidos. Una selección de sabores vibrantes como Frutos Rojos Oreo, Gulupa Intensa y Mango Banano, creados para elevar tu frecuencia espiritual."
 category: "Especiales"
-price: 12000
+price: 10000
 luxury_score: 8.0
 image: "@assets/gallery/2.webp"
 isFeatured: false

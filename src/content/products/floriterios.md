@@ -6,6 +6,7 @@ price: 50000
 luxury_score: 9.5
 image: "@assets/gallery/3.webp"
 isFeatured: true
+inStock: false
 draft: false
 ---
 

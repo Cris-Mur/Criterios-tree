@@ -2,7 +2,7 @@
 title: "Miniboom's Cocó"
 description: "Explosiones de sabor en formato miniatura. Caja de 10 galletas de coco y chocolate con un toque ancestral del 20% de THC."
 category: "Repostería"
-price: 25000
+price: 30000
 luxury_score: 8.7
 image: "@assets/gallery/3.webp"
 isFeatured: false

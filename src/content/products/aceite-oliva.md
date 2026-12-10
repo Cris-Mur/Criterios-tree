@@ -2,7 +2,7 @@
 title: "Extracto de Oliva Full Spectrum"
 description: "Aceite de oliva extra virgen infusionado al 30%. El elixir definitivo para uso tópico o sublingual con 20,000mg de potencia pura."
 category: "Especiales"
-price: 90000
+price: 120000
 luxury_score: 9.9
 image: "@assets/gallery/5.webp"
 isFeatured: true
