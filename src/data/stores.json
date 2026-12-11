@@ -84,7 +84,11 @@
 		"mapLink": "https://www.google.com/maps/search/?api=1&query=Cra+7+%23+120a-35+Usaquen+Bogota",
 		"hours": "Lun - Sáb: 10am - 7pm",
 		"isDigital": false,
-		"phone": "+57 302 536 2650"
+		"phone": "+57 302 536 2650",
+		"logo": "lucky-five.jpg",
+		"social": {
+			"instagram": "https://www.instagram.com/somos_lucky5/"
+		}
 	},
 	{
 		"id": "mercury-tattoo-tunal",
@@ -93,7 +97,11 @@
 		"mapLink": "https://www.google.com/maps/search/?api=1&query=Centro+Comercial+Ciudad+Tunal+Bogota",
 		"hours": "Lun - Dom: 10am - 7pm",
 		"isDigital": false,
-		"phone": "+57 300 587 8380"
+		"phone": "+57 300 587 8380",
+		"logo": "mercury-tattoo.jpg",
+		"social": {
+			"instagram": "https://www.instagram.com/mercury.art/"
+		}
 	},
 	{
 		"id": "tienda-virtual",
