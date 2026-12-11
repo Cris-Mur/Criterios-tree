@@ -1,5 +1,5 @@
 ---
-title: "Infusiones Ancestrales (Té CBD)"
+title: "Té y Aromáticas CBD"
 description: "Cápsulas de té y aromáticas CBD con tres sabores botánicos incluidos para acompañar cada momento y necesidad del día."
 category: "Aromáticas"
 price: 30000

@@ -1,5 +1,5 @@
 ---
-title: "Extracto de Oliva Full Spectrum"
+title: "Aceite de Oliva Full Spectrum"
 description: "Extracto de aceite de oliva extra virgen al 30% (~20.000 mg) Full Spectrum en versión THC o CBD para uso tópico y sublingual."
 category: "Especiales"
 price: 120000

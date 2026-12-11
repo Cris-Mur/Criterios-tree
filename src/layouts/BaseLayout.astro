@@ -27,9 +27,10 @@ const {
 	ogImage = siteData.global.ogImage
 } = Astro.props;
 
-// Combinamos el título si no es el principal para mejorar el SEO branding
-const finalTitle =
-	title === siteData.global.siteName ? title : `${title} | ${siteData.global.siteName}`;
+// Append brand name only when not already included in the page title
+const finalTitle = title.includes(siteData.global.siteName)
+	? title
+	: `${title} | ${siteData.global.siteName}`;
 ---
 
 <!doctype html>

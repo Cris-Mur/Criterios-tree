@@ -1,5 +1,5 @@
 ---
-title: "Miel Orgánica Full Spectrum"
+title: "Miel de Abejas Full Spectrum"
 description: "Miel 100% natural y orgánica infusionada con THC o CBD al 30% Full Spectrum en dos sabores botánicos y dos tamaños."
 category: "Especiales"
 price: 30000

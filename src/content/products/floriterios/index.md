@@ -1,5 +1,5 @@
 ---
-title: "Floriterios (Gomas Luxury)"
+title: "Floriterios"
 description: "Tarros con 10 gomas artesanales botánicas disponibles en dosis de 20 mg o 50 mg en sabores frutales surtidos."
 category: "Gomas"
 price: 50000

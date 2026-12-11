@@ -1,5 +1,5 @@
 ---
-title: "Rocosos de Maracuyá"
+title: "Rocosos"
 description: "Malvavisco artesanal relleno de ganache de maracuyá, bañado en chocolate semi-amargo con topping a elección y 40% de THC."
 category: "Especiales"
 price: 10000

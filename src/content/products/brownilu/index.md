@@ -1,5 +1,5 @@
 ---
-title: "Brownilu Imperial"
+title: "Brownilu & Bbylu"
 description: "El monarca de nuestra repostería: cacao 100% puro, crema y cobertura semi-amarga con toppings variables y 40% de THC."
 category: "Repostería"
 price: 30000

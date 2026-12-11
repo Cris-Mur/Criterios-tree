@@ -1,5 +1,5 @@
 ---
-title: "Miniboom's Cocó"
+title: "Miniboom's"
 description: "Caja de 10 galletitas artesanales sabor coco y chocolate con 20% de THC (~40 mg por galleta) para disfrutar por porciones."
 category: "Repostería"
 price: 30000

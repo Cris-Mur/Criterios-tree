@@ -1,5 +1,5 @@
 ---
-title: "Tortilu de Naranja"
+title: "Tortilu"
 description: "Torta artesanal de naranja con crema de chocolate y dulce de maracuyá. Potencia de 40% THC (~18.000 mg) para compartir."
 category: "Repostería"
 price: 15000

@@ -1,5 +1,5 @@
 ---
-title: "Weedchocos Sorpresa"
+title: "Weedchocos"
 description: "Caja de alta chocolatería con tres bombones de autor. Sabores sorpresa rotativos, cada uno con 40% de THC (aprox. 200 mg)."
 category: "Chocolates"
 price: 30000

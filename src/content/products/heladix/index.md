@@ -1,5 +1,5 @@
 ---
-title: "Heladix Galáctico"
+title: "Heladix"
 description: "Frío que despierta los sentidos. Paletas artesanales en sabores tropicales e intensos creados para elevar tu frecuencia sensorial."
 category: "Especiales"
 price: 10000

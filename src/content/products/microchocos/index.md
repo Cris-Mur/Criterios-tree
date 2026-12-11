@@ -1,5 +1,5 @@
 ---
-title: "Microchocos (Microdosis)"
+title: "Microchocos"
 description: "Caja de 6 finos chocolates funcionales con 10% de THC (20 mg c/u), diseñados para microdosis cotidianas y enfoque."
 category: "Chocolates"
 price: 15000
