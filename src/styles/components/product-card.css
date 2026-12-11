@@ -92,6 +92,43 @@
 	margin-bottom: var(--space-xs);
 }
 
+.card__flavors {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: var(--space-xs);
+}
+
+.card__flavor-mode {
+	font-family: var(--font-heading);
+	font-size: 0.62rem;
+	text-transform: uppercase;
+	letter-spacing: 1.2px;
+	color: var(--color-gold);
+	opacity: 0.9;
+}
+
+.card__flavor-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+
+.card__flavor-pill {
+	font-size: 0.72rem;
+	line-height: 1.2;
+	padding: 3px 8px;
+	border-radius: 999px;
+	background: rgba(212, 175, 55, 0.08);
+	border: 1px solid rgba(212, 175, 55, 0.3);
+	color: rgba(255, 255, 255, 0.88);
+}
+
+.card__flavor-pill--more {
+	color: var(--color-gold);
+	border-style: dashed;
+}
+
 /* Rediseño de Área de Precios */
 .card__pricing-area {
 	margin-top: auto;
@@ -169,4 +206,3 @@
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 	text-shadow: 0 0 5px rgba(224, 95, 95, 0.2);
 }
-

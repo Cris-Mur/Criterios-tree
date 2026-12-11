@@ -45,6 +45,9 @@ const { overline, title, button } = homeData.featured;
 						luxury_score={product.data.luxury_score}
 						image={product.data.image}
 						href={`/catalogo/${product.id}/`}
+						inStock={product.data.inStock}
+						flavors={product.data.flavorProposal?.options.map((f) => f.name)}
+						flavorMode={product.data.flavorProposal?.mode}
 					/>
 				</div>
 			))

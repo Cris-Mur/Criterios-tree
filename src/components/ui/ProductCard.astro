@@ -1,77 +1,69 @@
 ---
 import { Image } from "astro:assets";
 import Button from "./Button.astro";
+import commonUI from "@data/ui/common.json";
+import { formatCOP } from "@utils/formatters";
 import "@styles/components/product-card.css";
 
 /**
- * Componente ProductCard
- * Representación visual de un producto dentro de rejillas o listas.
- * Incluye visualización del Luxury Score y categorías.
- *
- * @example
- * <ProductCard
- *   title="Brownie Ancestral"
- *   description="Relajación profunda con cacao orgánico."
- *   price={25.00}
- *   category="Repostería"
- *   luxury_score={9.5}
- *   image={metadataDeImagen}
- *   href="/catalogo/brownie-ancestral/"
- * />
+ * ProductCard molecule.
+ * Visual card for catalog and featured product grids, including Luxury Score,
+ * flavor variation pills, stock state, and formatted COP pricing.
  */
 interface Props {
-	/** Título comercial del producto. */
+	/** Commercial product title. */
 	title: string;
-	/** Descripción breve orientada a la venta. */
+	/** Short sales description. */
 	description: string;
-	/** Precio numérico (opcional). */
+	/** Optional numeric price in COP. */
 	price?: number;
-	/** Categoría del producto para el badge superior. */
+	/** Product category for the card header. */
 	category: string;
-	/** Puntuación de exclusividad/lujo (1-10). Afecta el color del badge. */
+	/** Exclusivity score (0-10). */
 	luxury_score: number;
-	/** Metadatos de la imagen (objeto de importación de Astro Assets). */
+	/** Astro Assets ImageMetadata. */
 	image: ImageMetadata;
-	/** Enlace a la página de detalle del producto. */
+	/** Link to product detail page. */
 	href: string;
-	/** Estado de disponibilidad en stock. */
+	/** Stock availability state. */
 	inStock?: boolean;
+	/** Optional list of available/possible flavor names. */
+	flavors?: string[];
+	/** Optional flavor mode label (e.g., "Sabor Sorpresa"). */
+	flavorMode?: string;
 }
 
-const { title, description, price, category, luxury_score, image, href, inStock = true } = Astro.props;
+const {
+	title,
+	description,
+	price,
+	category,
+	luxury_score,
+	image,
+	href,
+	inStock = true,
+	flavors,
+	flavorMode
+} = Astro.props;
+
+const { catalog } = commonUI;
+const visibleFlavors = flavors?.slice(0, 3) ?? [];
+const extraFlavorsCount = flavors && flavors.length > 3 ? flavors.length - 3 : 0;
 
 /**
- * Determina el color CSS de la variable --score-color basado en el Luxury Score.
- * @param score - Valor de 1 a 10.
- * @returns Un string con la variable CSS o color RGBA.
+ * Returns the CSS color variable for the Luxury Score badge.
  */
 const getScoreColor = (score: number): string => {
 	if (score >= 9) return "var(--color-gold)";
 	if (score >= 7) return "var(--color-stardust)";
 	return "rgba(255,255,255,0.6)";
 };
-
-/**
- * Formatea el precio para el mercado colombiano (sin decimales, separador de miles).
- * @param val - Valor numérico.
- */
-const formatPrice = (val: number): string => {
-	return new Intl.NumberFormat("es-CO", {
-		style: "currency",
-		currency: "COP",
-		maximumFractionDigits: 0
-	}).format(val);
-};
 ---
 
 <article class:list={["card", "luxury-border", { "card--out-of-stock": !inStock }]}>
 	<div class="card__image-container">
 		<Image src={image} alt={title} width={400} height={300} class="card__image" />
-		{
-			!inStock && (
-				<span class="card__stock-badge">Agotado</span>
-			)
-		}
+		{!inStock && <span class="card__stock-badge">{catalog.outOfStock}</span>}
 		<div class="card__badge" style={`--score-color: ${getScoreColor(luxury_score)}`}>
 			<span class="card__score">{luxury_score.toFixed(1)}</span>
 		</div>
@@ -85,12 +77,30 @@ const formatPrice = (val: number): string => {
 
 		<p class="card__description">{description}</p>
 
+		{
+			visibleFlavors.length > 0 && (
+				<div class="card__flavors">
+					{flavorMode && <span class="card__flavor-mode">{flavorMode}</span>}
+					<div class="card__flavor-pills">
+						{visibleFlavors.map((flavor) => (
+							<span class="card__flavor-pill">{flavor}</span>
+						))}
+						{extraFlavorsCount > 0 && (
+							<span class="card__flavor-pill card__flavor-pill--more">
+								+{extraFlavorsCount} {catalog.moreFlavors}
+							</span>
+						)}
+					</div>
+				</div>
+			)
+		}
+
 		<div class="card__pricing-area">
 			{
 				price !== undefined && (
 					<div class="card__price-row">
 						<span class="card__price-label">Inversión Ancestral</span>
-						<span class="card__price text-glow">{formatPrice(price)}</span>
+						<span class="card__price text-glow">{formatCOP(price)}</span>
 					</div>
 				)
 			}

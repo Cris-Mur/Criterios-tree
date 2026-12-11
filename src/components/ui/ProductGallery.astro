@@ -1,0 +1,154 @@
+---
+import { Image } from "astro:assets";
+import type { ProductMediaItem } from "@utils/product-media";
+import "@styles/components/product-gallery.css";
+
+/**
+ * ProductGallery molecule.
+ * Displays a product's co-located image and video gallery with thumbnails,
+ * prev/next controls, slide counter, and out-of-stock indicator.
+ */
+interface Props {
+	items: ProductMediaItem[];
+	title: string;
+	inStock: boolean;
+	outOfStockLabel: string;
+	labels: {
+		galleryLabel: string;
+		prevMedia: string;
+		nextMedia: string;
+		videoBadge: string;
+	};
+}
+
+const { items, title, inStock, outOfStockLabel, labels } = Astro.props;
+const hasMultiple = items.length > 1;
+---
+
+<div
+	class="product-gallery"
+	data-product-gallery
+	role="region"
+	aria-label={`${labels.galleryLabel}: ${title}`}
+>
+	<div class="product-gallery__stage luxury-border">
+		{
+			items.map((item, idx) => (
+				<div
+					class:list={[
+						"product-gallery__slide",
+						{ "product-gallery__slide--out-of-stock": !inStock }
+					]}
+					data-gallery-slide={idx}
+					data-active={idx === 0 ? "true" : "false"}
+					aria-hidden={idx === 0 ? "false" : "true"}
+				>
+					{item.type === "image" ? (
+						<Image
+							src={item.src}
+							alt={item.alt}
+							width={720}
+							height={720}
+							loading={idx === 0 ? "eager" : "lazy"}
+							class="product-gallery__media"
+						/>
+					) : (
+						<video
+							controls
+							muted
+							playsinline
+							preload="metadata"
+							src={item.src}
+							aria-label={item.alt}
+							class="product-gallery__media product-gallery__video"
+						/>
+					)}
+				</div>
+			))
+		}
+
+		{!inStock && <span class="product-gallery__stock-badge">{outOfStockLabel}</span>}
+
+		{
+			hasMultiple && (
+				<>
+					<button
+						type="button"
+						class="product-gallery__nav product-gallery__nav--prev"
+						data-gallery-prev
+						aria-label={labels.prevMedia}
+					>
+						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+							<path
+								fill="none"
+								stroke="currentColor"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="m15 18-6-6 6-6"
+							/>
+						</svg>
+					</button>
+
+					<button
+						type="button"
+						class="product-gallery__nav product-gallery__nav--next"
+						data-gallery-next
+						aria-label={labels.nextMedia}
+					>
+						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+							<path
+								fill="none"
+								stroke="currentColor"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="m9 18 6-6-6-6"
+							/>
+						</svg>
+					</button>
+
+					<span class="product-gallery__counter" data-gallery-counter aria-live="polite">
+						1 / {items.length}
+					</span>
+				</>
+			)
+		}
+	</div>
+
+	{
+		hasMultiple && (
+			<div class="product-gallery__thumbs" role="tablist" aria-label={labels.galleryLabel}>
+				{items.map((item, idx) => (
+					<button
+						type="button"
+						class="product-gallery__thumb"
+						data-gallery-thumb={idx}
+						data-active={idx === 0 ? "true" : "false"}
+						role="tab"
+						aria-selected={idx === 0 ? "true" : "false"}
+						aria-label={item.alt}
+					>
+						{item.type === "image" ? (
+							<Image
+								src={item.src}
+								alt=""
+								width={96}
+								height={96}
+								loading="lazy"
+								class="product-gallery__thumb-img"
+							/>
+						) : (
+							<span class="product-gallery__thumb-video">
+								<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+									<path fill="currentColor" d="M8 5v14l11-7z" />
+								</svg>
+								<span>{labels.videoBadge}</span>
+							</span>
+						)}
+					</button>
+				))}
+			</div>
+		)
+	}
+</div>

@@ -10,44 +10,8 @@
 	align-items: start;
 }
 
-.product-detail__image-wrapper {
+.product-detail__media-col {
 	width: 100%;
-	max-width: 600px;
-	margin: 0 auto;
-	position: relative;
-}
-
-.product-detail__image {
-	width: 100%;
-	height: auto;
-	border-radius: 12px;
-	object-fit: cover;
-	transition: filter 0.3s ease, opacity 0.3s ease;
-}
-
-.product-detail__image--out-of-stock {
-	opacity: 0.85;
-	filter: grayscale(40%) contrast(90%);
-}
-
-.product-detail__stock-badge {
-	position: absolute;
-	top: var(--space-sm);
-	left: var(--space-sm);
-	z-index: 10;
-	background: rgba(18, 12, 12, 0.75);
-	backdrop-filter: blur(8px);
-	border: 1px solid rgba(224, 95, 95, 0.4);
-	color: #e05f5f;
-	font-family: var(--font-heading);
-	font-size: 0.85rem;
-	font-weight: bold;
-	text-transform: uppercase;
-	letter-spacing: 1.5px;
-	padding: 6px 12px;
-	border-radius: 4px;
-	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-	text-shadow: 0 0 5px rgba(224, 95, 95, 0.2);
 }
 
 .breadcrumb {
@@ -71,6 +35,7 @@
 .product-detail__meta {
 	display: flex;
 	align-items: center;
+	flex-wrap: wrap;
 	gap: var(--space-md);
 	margin-bottom: var(--space-md);
 }
@@ -97,12 +62,133 @@
 	margin-bottom: var(--space-md);
 }
 
+.product-detail__specs {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 10px;
+	margin-bottom: var(--space-md);
+}
+
+.spec-pill {
+	padding: 10px 14px;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.spec-pill__label {
+	font-family: var(--font-heading);
+	font-size: 0.7rem;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: var(--color-gold);
+	opacity: 0.85;
+}
+
+.spec-pill__value {
+	font-size: 0.95rem;
+	color: var(--color-stardust);
+}
+
+.product-detail__presentations {
+	margin-bottom: var(--space-md);
+}
+
+.product-detail__section-title {
+	font-family: var(--font-heading);
+	font-size: 0.95rem;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: var(--color-gold);
+	margin: 0 0 10px;
+}
+
+.presentations-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: 10px;
+}
+
+.presentation-card {
+	text-align: left;
+	padding: 12px 14px;
+	border-radius: 10px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: rgba(255, 255, 255, 0.03);
+	color: inherit;
+	font-family: inherit;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	transition:
+		border-color 0.2s ease,
+		background 0.2s ease,
+		transform 0.2s ease;
+}
+
+.presentation-card:hover,
+.presentation-card:focus-visible {
+	border-color: rgba(212, 175, 55, 0.6);
+	background: rgba(212, 175, 55, 0.06);
+	transform: translateY(-2px);
+	outline: none;
+}
+
+.presentation-card[aria-pressed="true"] {
+	border-color: var(--color-gold);
+	background: rgba(212, 175, 55, 0.14);
+	box-shadow: 0 0 18px rgba(212, 175, 55, 0.16);
+}
+
+.presentation-card__label {
+	font-family: var(--font-heading);
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--color-stardust);
+}
+
+.presentation-card__price {
+	font-family: var(--font-heading);
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: var(--color-gold);
+}
+
+.presentation-card__detail {
+	font-size: 0.8rem;
+	color: rgba(255, 255, 255, 0.68);
+}
+
 .product-detail__body {
 	font-family: var(--font-body);
-	color: rgba(255, 255, 255, 0.8);
+	color: rgba(255, 255, 255, 0.82);
+	line-height: 1.7;
 	border-top: 1px solid rgba(255, 255, 255, 0.1);
 	padding-top: var(--space-md);
 	margin-bottom: var(--space-lg);
+}
+
+.product-detail__body h3,
+.product-detail__body h4 {
+	color: var(--color-gold);
+	margin: 1rem 0 0.5rem;
+}
+
+.product-detail__body p {
+	margin: 0 0 0.75rem;
+}
+
+.product-detail__body ul {
+	padding-left: 1.25rem;
+	margin: 0 0 0.75rem;
+}
+
+.product-detail__body li {
+	margin-bottom: 0.35rem;
 }
 
 .product-detail__actions {
@@ -115,5 +201,10 @@
 	.product-detail__grid {
 		grid-template-columns: 1fr 1fr;
 		gap: var(--space-xl);
+	}
+
+	.product-detail__media-col {
+		position: sticky;
+		top: 100px;
 	}
 }

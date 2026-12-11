@@ -1,0 +1,54 @@
+---
+import "@styles/components/product-flavors.css";
+
+/**
+ * ProductFlavors molecule.
+ * Presents flavor variation as a core commercial proposition with selectable flavor cards
+ * that integrate with the product's WhatsApp order link.
+ */
+export interface FlavorOption {
+	name: string;
+	notes: string;
+	tag?: string;
+}
+
+interface Props {
+	title: string;
+	hint: string;
+	mode: string;
+	note: string;
+	options: FlavorOption[];
+}
+
+const { title, hint, mode, note, options } = Astro.props;
+---
+
+<section class="flavor-proposal" aria-labelledby="flavor-proposal-heading">
+	<div class="flavor-proposal__header">
+		<h3 id="flavor-proposal-heading" class="flavor-proposal__title">{title}</h3>
+		<span class="flavor-proposal__mode">{mode}</span>
+	</div>
+
+	<p class="flavor-proposal__note">{note}</p>
+
+	<div class="flavor-proposal__grid">
+		{
+			options.map((option) => (
+				<button
+					type="button"
+					class="flavor-card"
+					data-flavor-option={option.name}
+					aria-pressed="false"
+				>
+					<div class="flavor-card__top">
+						<span class="flavor-card__name">{option.name}</span>
+						{option.tag && <span class="flavor-card__tag">{option.tag}</span>}
+					</div>
+					<p class="flavor-card__notes">{option.notes}</p>
+				</button>
+			))
+		}
+	</div>
+
+	<p class="flavor-proposal__hint">{hint}</p>
+</section>

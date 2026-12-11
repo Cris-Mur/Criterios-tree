@@ -5,7 +5,17 @@
 		"technicalSheet": "Ficha Técnica",
 		"luxuryScore": "Luxury Score",
 		"whatsappCTA": "Solicitar vía WhatsApp",
-		"temporarilyOutOfStock": "Temporalmente Agotado"
+		"temporarilyOutOfStock": "Temporalmente Agotado",
+		"flavorsTitle": "Propuesta de Sabores",
+		"flavorsHint": "Selecciona un sabor para incluirlo en tu pedido por WhatsApp",
+		"presentationsTitle": "Presentaciones",
+		"potencyLabel": "Potencia",
+		"servingsLabel": "Porciones",
+		"galleryLabel": "Galería del producto",
+		"prevMedia": "Imagen anterior",
+		"nextMedia": "Imagen siguiente",
+		"videoBadge": "Video",
+		"moreFlavors": "más"
 	},
 	"forms": {
 		"product": {

@@ -5,16 +5,16 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import SectionContainer from "@components/layout/SectionContainer.astro";
 import PageHeader from "@components/layout/PageHeader.astro";
 import Button from "@components/ui/Button.astro";
-import { Image } from "astro:assets";
-import navDataRaw from "@data/navigation.json";
-import type { NavigationData } from "@utils/schemas";
+import ProductGallery from "@components/ui/ProductGallery.astro";
+import ProductFlavors from "@components/ui/ProductFlavors.astro";
+import navData from "@data/navigation.json";
 import commonUI from "@data/ui/common.json";
+import { formatCOP } from "@utils/formatters";
+import { getProductMedia } from "@utils/product-media";
 import "@styles/pages/product-detail.css";
 
-const navData = navDataRaw as NavigationData;
-
 /**
- * Genera las rutas estáticas para todos los productos de la colección.
+ * Generates static routes for all non-excluded products.
  */
 export async function getStaticPaths() {
 	const excludeIds = (import.meta.env.EXCLUDE_PRODUCTS || "")
@@ -31,9 +31,6 @@ export async function getStaticPaths() {
 	}));
 }
 
-/**
- * Props recibidas desde getStaticPaths.
- */
 interface Props {
 	product: CollectionEntry<"products">;
 }
@@ -41,10 +38,21 @@ interface Props {
 const { product } = Astro.props;
 const { Content } = await render(product);
 
-const { title, description, category, luxury_score, price, image } = product.data;
+const {
+	title,
+	description,
+	category,
+	luxury_score,
+	price,
+	image,
+	potency,
+	servings,
+	presentations,
+	flavorProposal
+} = product.data;
+
 const { catalog } = commonUI;
 
-// Procesar stock dinámicamente mediante variables de entorno
 const outOfStockIds = (import.meta.env.OUT_OF_STOCK_PRODUCTS || "")
 	.split(",")
 	.map((id: string) => id.trim())
@@ -52,7 +60,12 @@ const outOfStockIds = (import.meta.env.OUT_OF_STOCK_PRODUCTS || "")
 
 const inStock = product.data.inStock && !outOfStockIds.includes(product.id);
 
-// Generar mensaje dinámico para WhatsApp para facilitar la conversión directa
+const resolvedMedia = getProductMedia(product.id, title);
+const mediaItems =
+	resolvedMedia.length > 0
+		? resolvedMedia
+		: [{ type: "image" as const, src: image, fileName: "cover.webp", alt: title }];
+
 const whatsappMessage = encodeURIComponent(
 	`Hola Criterios! Me interesa el producto: ${title}. Quisiera más información.`
 );
@@ -61,34 +74,31 @@ const whatsappLink = `https://wa.me/573208722922?text=${whatsappMessage}`;
 
 <BaseLayout title={title} description={description} ogImage={image.src}>
 	<main>
-		<!-- Cabecera estandarizada con la imagen del producto como fondo sutil -->
 		<PageHeader title={title} subtitle={category} bgImage={image} />
 
 		<SectionContainer variant="stardust" class="product-detail">
-			<div class="product-detail__grid">
-				<div class="product-detail__image-wrapper">
-					<Image
-						src={image}
-						alt={title}
-						width={600}
-						height={600}
-						class:list={[
-							"product-detail__image",
-							"luxury-border",
-							{ "product-detail__image--out-of-stock": !inStock }
-						]}
-						loading="eager"
+			<div class="product-detail__grid" data-product-detail>
+				<div class="product-detail__media-col">
+					<ProductGallery
+						items={mediaItems}
+						title={title}
+						inStock={inStock}
+						outOfStockLabel={catalog.outOfStock}
+						labels={{
+							galleryLabel: catalog.galleryLabel,
+							prevMedia: catalog.prevMedia,
+							nextMedia: catalog.nextMedia,
+							videoBadge: catalog.videoBadge
+						}}
 					/>
-					{
-						!inStock && (
-							<span class="product-detail__stock-badge">{catalog.outOfStock}</span>
-						)
-					}
 				</div>
 
 				<div class="product-detail__info">
 					<nav class="breadcrumb">
-						<a href="/catalogo/">{navData.navigation.find(n => n.href === '/catalogo/')?.label || 'Catálogo'}</a> / <span>{category}</span>
+						<a href="/catalogo/">
+							{navData.navigation.find((n) => n.href === "/catalogo/")?.label || "Catálogo"}
+						</a>{" "}
+						/ <span>{category}</span>
 					</nav>
 
 					<h2 class="text-glow">{catalog.technicalSheet}</h2>
@@ -97,16 +107,66 @@ const whatsappLink = `https://wa.me/573208722922?text=${whatsappMessage}`;
 						<div class="score-badge">
 							<span>{catalog.luxuryScore}: <strong>{luxury_score.toFixed(1)}</strong></span>
 						</div>
-						{
-							price !== undefined && (
-								<span class="product-detail__price">${price.toFixed(2)}</span>
-							)
-						}
+						{price !== undefined && <span class="product-detail__price">{formatCOP(price)}</span>}
 					</div>
 
-					<p class="product-detail__description">
-						{description}
-					</p>
+					<p class="product-detail__description">{description}</p>
+
+					{
+						(potency || servings) && (
+							<div class="product-detail__specs">
+								{potency && (
+									<div class="spec-pill">
+										<span class="spec-pill__label">{catalog.potencyLabel}</span>
+										<span class="spec-pill__value">{potency}</span>
+									</div>
+								)}
+								{servings && (
+									<div class="spec-pill">
+										<span class="spec-pill__label">{catalog.servingsLabel}</span>
+										<span class="spec-pill__value">{servings}</span>
+									</div>
+								)}
+							</div>
+						)
+					}
+
+					{
+						presentations && presentations.length > 0 && (
+							<section
+								class="product-detail__presentations"
+								aria-label={catalog.presentationsTitle}
+							>
+								<h3 class="product-detail__section-title">{catalog.presentationsTitle}</h3>
+								<div class="presentations-grid">
+									{presentations.map((item) => (
+										<button
+											type="button"
+											class="presentation-card"
+											data-presentation-option={item.label}
+											aria-pressed="false"
+										>
+											<span class="presentation-card__label">{item.label}</span>
+											<span class="presentation-card__price">{formatCOP(item.price)}</span>
+											{item.detail && <span class="presentation-card__detail">{item.detail}</span>}
+										</button>
+									))}
+								</div>
+							</section>
+						)
+					}
+
+					{
+						flavorProposal && (
+							<ProductFlavors
+								title={catalog.flavorsTitle}
+								hint={catalog.flavorsHint}
+								mode={flavorProposal.mode}
+								note={flavorProposal.note}
+								options={flavorProposal.options}
+							/>
+						)
+					}
 
 					<div class="product-detail__body">
 						<Content />
@@ -115,7 +175,14 @@ const whatsappLink = `https://wa.me/573208722922?text=${whatsappMessage}`;
 					<div class="product-detail__actions">
 						{
 							inStock ? (
-								<Button href={whatsappLink} variant="solid" target="_blank">
+								<Button
+									href={whatsappLink}
+									variant="solid"
+									target="_blank"
+									rel="noopener noreferrer"
+									data-whatsapp-cta
+									data-product-title={title}
+								>
 									{catalog.whatsappCTA}
 								</Button>
 							) : (
@@ -131,3 +198,8 @@ const whatsappLink = `https://wa.me/573208722922?text=${whatsappMessage}`;
 		</SectionContainer>
 	</main>
 </BaseLayout>
+
+<script>
+	import "@scripts/components/product-gallery";
+	import "@scripts/pages/product-detail";
+</script>

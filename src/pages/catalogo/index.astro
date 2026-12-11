@@ -31,11 +31,7 @@ const { title, description } = siteData.seo.catalogo;
 
 <BaseLayout title={title} description={description}>
 	<main>
-		<PageHeader
-			title={title.split(" | ")[0]}
-			subtitle={description}
-			bgImage={bgCatalog}
-		/>
+		<PageHeader title={title.split(" | ")[0]} subtitle={description} bgImage={bgCatalog} />
 
 		<SectionContainer variant="stardust" id="productos">
 			<div class="catalog-grid">
@@ -52,6 +48,8 @@ const { title, description } = siteData.seo.catalogo;
 								image={product.data.image}
 								href={`/catalogo/${product.id}/`}
 								inStock={isProductInStock}
+								flavors={product.data.flavorProposal?.options.map((f) => f.name)}
+								flavorMode={product.data.flavorProposal?.mode}
 							/>
 						);
 					})
