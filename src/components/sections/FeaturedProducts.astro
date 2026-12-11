@@ -11,6 +11,7 @@ import SectionContainer from "@components/layout/SectionContainer.astro";
 import ProductCard from "@components/ui/ProductCard.astro";
 import Button from "@components/ui/Button.astro";
 import homeData from "@data/home.json";
+import { getProductMedia } from "@utils/product-media";
 import "@styles/components/featured-products.css";
 
 /** Obtenemos solo los productos que no son borradores */
@@ -48,6 +49,7 @@ const { overline, title, button } = homeData.featured;
 						inStock={product.data.inStock}
 						flavors={product.data.flavorProposal?.options.map((f) => f.name)}
 						flavorMode={product.data.flavorProposal?.mode}
+						mediaCount={getProductMedia(product.id, product.data.title).length}
 					/>
 				</div>
 			))

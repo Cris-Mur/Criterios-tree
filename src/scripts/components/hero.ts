@@ -2,125 +2,123 @@ import { animations } from "@utils/animations";
 import { gsap } from "gsap";
 
 /**
- * Orquestación de animaciones cinemáticas del Hero.
- * Incluye un estado 'idle' (moneda girando) y una transición al scroll.
+ * Orchestrates the Hero section animations using GPU-composited transforms and opacity only.
+ * Respects `prefers-reduced-motion` and pauses idle rotation when scrolled out of the hero header.
  */
 export const initHero = () => {
-	const hero = document.querySelector(".js-hero-container") as HTMLElement;
-	const heroBg = document.querySelector(".js-hero-bg") as HTMLElement;
-	const logoContainer = document.querySelector(".js-hero-logo-container") as HTMLElement;
-	const logoImg = document.querySelector(".hero-logo-wrapper img") as HTMLElement;
-
+	const hero = document.querySelector<HTMLElement>(".js-hero-container");
+	const heroBg = document.querySelector<HTMLElement>(".js-hero-bg");
+	const logoContainer = document.querySelector<HTMLElement>(".js-hero-logo-container");
+	const logoImg = document.querySelector<HTMLElement>(".hero-logo-wrapper img");
 	const textElements = [".js-hero-title", ".js-hero-subtitle", ".js-hero-actions"];
 
-	if (hero && heroBg && logoContainer && logoImg) {
-		const isMobile = window.innerWidth <= 768;
+	if (!hero || !heroBg || !logoContainer || !logoImg || hero.dataset.heroInit === "true") {
+		return;
+	}
+	hero.dataset.heroInit = "true";
 
-		/** 1. Animación Idle: Giro de moneda constante en el eje Y */
-		const idleRotation = gsap.to(logoImg, {
-			rotationY: 360,
-			duration: 4,
-			repeat: -1,
-			ease: "none"
-		});
+	const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	if (prefersReducedMotion) {
+		gsap.set(logoContainer, { opacity: 1, y: 0, x: 0, scale: 1 });
+		gsap.set(heroBg, { scale: 1.05, xPercent: 0, yPercent: 0 });
+		gsap.set(logoImg, { rotationY: 0 });
+		gsap.set(textElements, { opacity: 1, y: 0 });
+		return;
+	}
 
-		/** 2. Efecto de Brillo "Radioactivo": Simula aura dorada */
-		const radioactiveGlow = gsap.fromTo(
-			logoImg,
-			{ filter: "drop-shadow(0 0 10px rgba(212, 175, 55, 0.5))" },
-			{
-				filter: "drop-shadow(0 0 45px rgba(212, 175, 55, 0.9))",
-				duration: 2,
-				repeat: -1,
-				yoyo: true,
-				ease: "sine.inOut"
-			}
-		);
+	const isMobile = window.innerWidth <= 768;
 
-		// ESTADO INICIAL (Pre-scroll)
-		gsap.set(logoContainer, {
-			opacity: 0.4,
-			y: "30dvh",
-			x: isMobile ? "0vw" : "-25vw",
-			scale: 0.8
-		});
+	const idleRotation = gsap.to(logoImg, {
+		rotationY: 360,
+		duration: 4.5,
+		repeat: -1,
+		ease: "none",
+		force3D: true
+	});
 
-		gsap.set(heroBg, {
-			filter: "blur(5px)",
-			scale: 2,
-			yPercent: isMobile ? 2 : 10
-		});
+	gsap.set(logoContainer, {
+		opacity: 0.45,
+		y: "24dvh",
+		x: isMobile ? "0vw" : "-22vw",
+		scale: 0.85,
+		force3D: true
+	});
 
-		/** 3. Timeline de Scroll: Sincroniza el alejamiento del logo con el fondo */
-		const tl = animations.createScrollTimeline(hero, {
-			scrollTrigger: {
-				onUpdate: (self) => {
-					// Pausamos las animaciones idle cuando el usuario empieza a bajar
-					if (self.progress > 0.02) {
-						idleRotation.pause();
-						radioactiveGlow.pause();
-					} else {
-						idleRotation.play();
-						radioactiveGlow.play();
-					}
+	gsap.set(heroBg, {
+		scale: isMobile ? 1.55 : 1.7,
+		yPercent: isMobile ? 2 : 8,
+		force3D: true
+	});
+
+	const tl = animations.createScrollTimeline(hero, {
+		scrollTrigger: {
+			onUpdate: (self) => {
+				if (self.progress > 0.02) {
+					idleRotation.pause();
+				} else {
+					idleRotation.play();
+				}
+			},
+			onLeave: () => idleRotation.pause(),
+			onEnterBack: (self) => {
+				if (self.progress <= 0.02) {
+					idleRotation.play();
 				}
 			}
-		});
+		}
+	});
 
-		/** 4. Animación del Fondo: Efecto de zoom out asimétrico */
-		tl.to(
-			heroBg,
-			{
-				filter: "blur(0px)",
-				scale: isMobile ? 1.4 : 1.15,
-				xPercent: isMobile ? 0 : -5,
-				yPercent: 0,
-				ease: "none",
-				duration: 1
-			},
-			0
-		);
+	tl.to(
+		heroBg,
+		{
+			scale: isMobile ? 1.25 : 1.12,
+			xPercent: isMobile ? 0 : -4,
+			yPercent: 0,
+			ease: "none",
+			duration: 1,
+			force3D: true
+		},
+		0
+	);
 
-		/** 5. Secuencia del Logo: Centrado y escalado majestuoso */
-		tl.to(
-			logoContainer,
-			{
-				y: "0dvh",
-				x: "0vw",
-				scale: isMobile ? 1.2 : 1.4,
-				opacity: 1,
-				duration: 1
-			},
-			0
-		);
+	tl.to(
+		logoContainer,
+		{
+			y: "0dvh",
+			x: "0vw",
+			scale: isMobile ? 1.15 : 1.32,
+			opacity: 1,
+			duration: 1,
+			force3D: true
+		},
+		0
+	);
 
-		/** 6. Estabilización: Detenemos el giro en una posición limpia */
-		tl.to(
-			logoImg,
-			{
-				rotationY: 0,
-				filter: "drop-shadow(0 0 35px rgba(212, 175, 55, 1))",
-				duration: 0.5,
-				ease: "power2.out"
-			},
-			0
-		);
+	tl.to(
+		logoImg,
+		{
+			rotationY: 0,
+			duration: 0.5,
+			ease: "power2.out",
+			force3D: true
+		},
+		0
+	);
 
-		/** 7. Revelación de textos en cascada (Stagger) */
-		tl.to(
-			textElements,
-			{
-				opacity: 1,
-				y: 0,
-				stagger: 0.15,
-				duration: 0.6
-			},
-			"-=0.4"
-		);
-	}
+	tl.to(
+		textElements,
+		{
+			opacity: 1,
+			y: 0,
+			stagger: 0.12,
+			duration: 0.5,
+			force3D: true
+		},
+		"-=0.4"
+	);
 };
 
-// Auto-initialize if in browser
-if (typeof window !== 'undefined') {
+if (typeof window !== "undefined") {
 	initHero();
+	document.addEventListener("astro:after-swap", initHero);
 }

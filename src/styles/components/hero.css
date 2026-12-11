@@ -29,7 +29,7 @@
 	background-repeat: no-repeat;
 	z-index: 1;
 	pointer-events: none;
-	will-change: transform, filter;
+	will-change: transform;
 	transform-origin: center center; /* Aseguramos el origen para el zoom */
 }
 

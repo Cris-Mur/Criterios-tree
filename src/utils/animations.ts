@@ -101,27 +101,42 @@ class AnimationEngine {
 	 * @param selector - Selector CSS, elemento HTMLElement o array de elementos.
 	 * @param options - Configuración de la animación y del scroll.
 	 */
-	public reveal(
-		selector: string | HTMLElement | HTMLElement[],
-		options: RevealOptions = {}
-	): void {
+	public reveal(selector: string | HTMLElement | HTMLElement[], options: RevealOptions = {}): void {
 		if (typeof window === "undefined") return;
 
-		const elements: HTMLElement[] =
+		const rawElements: HTMLElement[] =
 			typeof selector === "string"
 				? gsap.utils.toArray<HTMLElement>(selector)
 				: Array.isArray(selector)
 					? selector
 					: [selector];
 
+		const elements = rawElements.filter((el) => {
+			if (el.dataset.revealInit === "true") return false;
+			el.dataset.revealInit = "true";
+			return true;
+		});
+
 		if (elements.length === 0) return;
+
+		const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		if (prefersReducedMotion) {
+			this.gsap.set(elements, { opacity: 1, y: 0, clearProps: "transform,willChange" });
+			return;
+		}
+
+		const staggerStep = Math.min(options.stagger ?? 0.06, 0.08);
+		const duration = options.duration ?? 0.5;
+		const offsetY = options.y ?? 16;
 
 		elements.forEach((el, index) => {
 			this.gsap.from(el, {
 				opacity: 0,
-				y: options.y ?? 30,
-				duration: options.duration ?? 1,
-				delay: options.stagger ? index * options.stagger : 0,
+				y: offsetY,
+				duration,
+				delay: options.stagger ? Math.min(index * staggerStep, 0.32) : 0,
+				force3D: true,
+				clearProps: "transform,willChange",
 				scrollTrigger: {
 					trigger: el,
 					start: "top 90%",

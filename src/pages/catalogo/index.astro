@@ -6,6 +6,7 @@ import PageHeader from "@components/layout/PageHeader.astro";
 import ProductCard from "@components/ui/ProductCard.astro";
 import bgCatalog from "@assets/gallery/6.webp";
 import siteData from "@data/site.json";
+import { getProductMedia } from "@utils/product-media";
 import "@styles/pages/catalogo.css";
 
 const allProducts = await getCollection("products", ({ data }) => !data.draft);
@@ -50,6 +51,7 @@ const { title, description } = siteData.seo.catalogo;
 								inStock={isProductInStock}
 								flavors={product.data.flavorProposal?.options.map((f) => f.name)}
 								flavorMode={product.data.flavorProposal?.mode}
+								mediaCount={getProductMedia(product.id, product.data.title).length}
 							/>
 						);
 					})

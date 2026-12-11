@@ -1,23 +1,21 @@
 import { animations } from "@utils/animations";
 
+/**
+ * Reveals the featured products grid with a short GPU-composited stagger.
+ */
 export const initFeaturedProducts = () => {
-	/** Animamos la aparición de las tarjetas en cascada al entrar en el viewport */
 	animations.reveal(".js-product-item", {
-		stagger: 0.2,
-		y: 50,
+		stagger: 0.07,
+		y: 20,
+		duration: 0.45,
 		scrollTrigger: {
 			trigger: ".js-featured-grid",
-			start: "top 80%"
+			start: "top 85%"
 		}
-	});
-
-	/** Animamos los textos de cabecera y pie con un retraso secuencial */
-	animations.reveal(".js-reveal", {
-		y: 20,
-		stagger: 0.3
 	});
 };
 
-if (typeof window !== 'undefined') {
+if (typeof window !== "undefined") {
 	initFeaturedProducts();
+	document.addEventListener("astro:after-swap", initFeaturedProducts);
 }

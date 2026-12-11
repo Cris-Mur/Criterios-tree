@@ -1,13 +1,12 @@
 ---
 import { Image } from "astro:assets";
-import Button from "./Button.astro";
 import commonUI from "@data/ui/common.json";
 import { formatCOP } from "@utils/formatters";
 import "@styles/components/product-card.css";
 
 /**
  * ProductCard molecule.
- * Visual card for catalog and featured product grids, including Luxury Score,
+ * Interactive full-card link pattern with Luxury Score, media count badge,
  * flavor variation pills, stock state, and formatted COP pricing.
  */
 interface Props {
@@ -31,6 +30,8 @@ interface Props {
 	flavors?: string[];
 	/** Optional flavor mode label (e.g., "Sabor Sorpresa"). */
 	flavorMode?: string;
+	/** Total number of co-located photos/videos in the product gallery. */
+	mediaCount?: number;
 }
 
 const {
@@ -43,7 +44,8 @@ const {
 	href,
 	inStock = true,
 	flavors,
-	flavorMode
+	flavorMode,
+	mediaCount
 } = Astro.props;
 
 const { catalog } = commonUI;
@@ -64,6 +66,23 @@ const getScoreColor = (score: number): string => {
 	<div class="card__image-container">
 		<Image src={image} alt={title} width={400} height={300} class="card__image" />
 		{!inStock && <span class="card__stock-badge">{catalog.outOfStock}</span>}
+		{
+			mediaCount !== undefined && mediaCount > 1 && (
+				<span class="card__media-count" aria-hidden="true">
+					<svg viewBox="0 0 24 24" width="13" height="13">
+						<path
+							fill="none"
+							stroke="currentColor"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7zm4 7 3-3 4 4 2-2 3 3"
+						/>
+					</svg>
+					<span>{mediaCount}</span>
+				</span>
+			)
+		}
 		<div class="card__badge" style={`--score-color: ${getScoreColor(luxury_score)}`}>
 			<span class="card__score">{luxury_score.toFixed(1)}</span>
 		</div>
@@ -72,7 +91,9 @@ const getScoreColor = (score: number): string => {
 	<div class="card__content">
 		<header class="card__header">
 			<span class="card__category">{category}</span>
-			<h3 class="card__title">{title}</h3>
+			<h3 class="card__title">
+				<a href={href} class="card__link">{title}</a>
+			</h3>
 		</header>
 
 		<p class="card__description">{description}</p>
@@ -107,7 +128,18 @@ const getScoreColor = (score: number): string => {
 		</div>
 
 		<footer class="card__footer">
-			<Button href={href} variant="outline" class="card__btn"> Ver Detalles </Button>
+			<span class="btn btn--outline card__btn" aria-hidden="true">
+				<span>Ver Detalles</span>
+				<svg class="card__btn-arrow" viewBox="0 0 24 24" width="15" height="15">
+					<path
+						fill="none"
+						stroke="currentColor"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2"
+						d="M5 12h14m-6-6 6 6-6 6"></path>
+				</svg>
+			</span>
 		</footer>
 	</div>
 </article>
