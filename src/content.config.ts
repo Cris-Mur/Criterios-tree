@@ -3,8 +3,8 @@ import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
 const products = defineCollection({
-	// Usamos glob loader para cargar archivos Markdown de la carpeta products
-	loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/products" }),
+	// Usamos glob loader para cargar el index.md dentro de cada carpeta de producto
+	loader: glob({ pattern: "**/index.md", base: "./src/content/products" }),
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
@@ -15,7 +15,33 @@ const products = defineCollection({
 			image: image(),
 			isFeatured: z.boolean().default(false),
 			inStock: z.boolean().default(true),
-			draft: z.boolean().default(false)
+			draft: z.boolean().default(false),
+			potency: z.string().optional(),
+			servings: z.string().optional(),
+			presentations: z
+				.array(
+					z.object({
+						label: z.string(),
+						price: z.number(),
+						detail: z.string().optional()
+					})
+				)
+				.optional(),
+			flavorProposal: z
+				.object({
+					mode: z.string(),
+					note: z.string(),
+					options: z
+						.array(
+							z.object({
+								name: z.string(),
+								notes: z.string(),
+								tag: z.string().optional()
+							})
+						)
+						.min(1)
+				})
+				.optional()
 		})
 });
 
