@@ -10,7 +10,8 @@ import ProductFlavors from "@components/ui/ProductFlavors.astro";
 import navData from "@data/navigation.json";
 import commonUI from "@data/ui/common.json";
 import { formatCOP } from "@utils/formatters";
-import { getProductMedia } from "@utils/product-media";
+import { getProductCover, getProductMedia } from "@utils/product-media";
+import { getActiveFlavors } from "@utils/product-flavors";
 import "@styles/pages/product-detail.css";
 
 /**
@@ -60,7 +61,10 @@ const outOfStockIds = (import.meta.env.OUT_OF_STOCK_PRODUCTS || "")
 
 const inStock = product.data.inStock && !outOfStockIds.includes(product.id);
 
+const activeFlavors = getActiveFlavors(product.id, flavorProposal);
+
 const resolvedMedia = getProductMedia(product.id, title);
+const coverImage = getProductCover(product.id, title, image);
 const mediaItems =
 	resolvedMedia.length > 0
 		? resolvedMedia
@@ -72,9 +76,9 @@ const whatsappMessage = encodeURIComponent(
 const whatsappLink = `https://wa.me/573208722922?text=${whatsappMessage}`;
 ---
 
-<BaseLayout title={title} description={description} ogImage={image.src}>
+<BaseLayout title={title} description={description} ogImage={coverImage.src}>
 	<main>
-		<PageHeader title={title} subtitle={category} bgImage={image} />
+		<PageHeader title={title} subtitle={category} bgImage={coverImage} />
 
 		<SectionContainer variant="stardust" class="product-detail">
 			<div class="product-detail__grid" data-product-detail>
@@ -158,13 +162,13 @@ const whatsappLink = `https://wa.me/573208722922?text=${whatsappMessage}`;
 					}
 
 					{
-						flavorProposal && (
+						flavorProposal && activeFlavors.length > 0 && (
 							<ProductFlavors
 								title={catalog.flavorsTitle}
 								hint={catalog.flavorsHint}
 								mode={flavorProposal.mode}
 								note={flavorProposal.note}
-								options={flavorProposal.options}
+								options={activeFlavors}
 							/>
 						)
 					}

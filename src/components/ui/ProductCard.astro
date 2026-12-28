@@ -32,6 +32,8 @@ interface Props {
 	flavorMode?: string;
 	/** Total number of co-located photos/videos in the product gallery. */
 	mediaCount?: number;
+	/** Controls visibility of the pricing area in the card. Defaults to false. */
+	showPrice?: boolean;
 }
 
 const {
@@ -45,7 +47,8 @@ const {
 	inStock = true,
 	flavors,
 	flavorMode,
-	mediaCount
+	mediaCount,
+	showPrice = false
 } = Astro.props;
 
 const { catalog } = commonUI;
@@ -116,7 +119,7 @@ const getScoreColor = (score: number): string => {
 			)
 		}
 
-		<div class="card__pricing-area">
+		<div class="card__pricing-area" hidden={!showPrice}>
 			{
 				price !== undefined && (
 					<div class="card__price-row">

@@ -6,7 +6,8 @@ import PageHeader from "@components/layout/PageHeader.astro";
 import ProductCard from "@components/ui/ProductCard.astro";
 import bgCatalog from "@assets/gallery/6.webp";
 import siteData from "@data/site.json";
-import { getProductMedia } from "@utils/product-media";
+import { getProductCover, getProductMedia } from "@utils/product-media";
+import { getActiveFlavors } from "@utils/product-flavors";
 import "@styles/pages/catalogo.css";
 
 const allProducts = await getCollection("products", ({ data }) => !data.draft);
@@ -39,6 +40,13 @@ const { title, description } = siteData.seo.catalogo;
 				{
 					sortedProducts.map((product) => {
 						const isProductInStock = product.data.inStock && !outOfStockIds.includes(product.id);
+						const productMedia = getProductMedia(product.id, product.data.title);
+						const productCover = getProductCover(
+							product.id,
+							product.data.title,
+							product.data.image
+						);
+						const activeFlavors = getActiveFlavors(product.id, product.data.flavorProposal);
 						return (
 							<ProductCard
 								title={product.data.title}
@@ -46,12 +54,12 @@ const { title, description } = siteData.seo.catalogo;
 								price={product.data.price}
 								category={product.data.category}
 								luxury_score={product.data.luxury_score}
-								image={product.data.image}
+								image={productCover}
 								href={`/catalogo/${product.id}/`}
 								inStock={isProductInStock}
-								flavors={product.data.flavorProposal?.options.map((f) => f.name)}
+								flavors={activeFlavors.map((f) => f.name)}
 								flavorMode={product.data.flavorProposal?.mode}
-								mediaCount={getProductMedia(product.id, product.data.title).length}
+								mediaCount={productMedia.length}
 							/>
 						);
 					})

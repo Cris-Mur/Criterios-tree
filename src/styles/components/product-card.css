@@ -199,6 +199,10 @@
 	padding: var(--space-xs) 0;
 }
 
+.card__pricing-area[hidden] + .card__footer {
+	margin-top: auto;
+}
+
 .card__price-row {
 	display: flex;
 	flex-direction: row;

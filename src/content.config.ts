@@ -34,6 +34,7 @@ const products = defineCollection({
 					options: z
 						.array(
 							z.object({
+								id: z.string().optional(),
 								name: z.string(),
 								notes: z.string(),
 								tag: z.string().optional()
