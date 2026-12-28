@@ -61,6 +61,7 @@ const outOfStockIds = (import.meta.env.OUT_OF_STOCK_PRODUCTS || "")
 
 const inStock = product.data.inStock && !outOfStockIds.includes(product.id);
 
+const showPrice = false;
 const activeFlavors = getActiveFlavors(product.id, flavorProposal);
 
 const resolvedMedia = getProductMedia(product.id, title);
@@ -112,7 +113,13 @@ const whatsappLink = `https://wa.me/573208722922?text=${whatsappMessage}`;
 						<div class="score-badge">
 							<span>{catalog.luxuryScore}: <strong>{luxury_score.toFixed(1)}</strong></span>
 						</div>
-						{price !== undefined && <span class="product-detail__price">{formatCOP(price)}</span>}
+						{
+							price !== undefined && (
+								<span class="product-detail__price" hidden={!showPrice}>
+									{formatCOP(price)}
+								</span>
+							)
+						}
 					</div>
 
 					<p class="product-detail__description">{description}</p>
@@ -152,7 +159,9 @@ const whatsappLink = `https://wa.me/573208722922?text=${whatsappMessage}`;
 											aria-pressed="false"
 										>
 											<span class="presentation-card__label">{item.label}</span>
-											<span class="presentation-card__price">{formatCOP(item.price)}</span>
+											<span class="presentation-card__price" hidden={!showPrice}>
+												{formatCOP(item.price)}
+											</span>
 											{item.detail && <span class="presentation-card__detail">{item.detail}</span>}
 										</button>
 									))}
