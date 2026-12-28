@@ -15,10 +15,21 @@ import { getProductCover, getProductMedia } from "@utils/product-media";
 import { getActiveFlavors } from "@utils/product-flavors";
 import "@styles/components/featured-products.css";
 
-/** Obtenemos solo los productos que no son borradores */
+/** Read dynamic catalog environment variables */
+const excludeIds = (import.meta.env.EXCLUDE_PRODUCTS || "")
+	.split(",")
+	.map((id: string) => id.trim())
+	.filter(Boolean);
+
+const outOfStockIds = (import.meta.env.OUT_OF_STOCK_PRODUCTS || "")
+	.split(",")
+	.map((id: string) => id.trim())
+	.filter(Boolean);
+
+/** Obtenemos solo los productos que no son borradores ni están excluidos */
 const allProducts: CollectionEntry<"products">[] = await getCollection(
 	"products",
-	({ data }) => !data.draft
+	({ id, data }) => !data.draft && !excludeIds.includes(id)
 );
 
 /** Filtramos y ordenamos por Luxury Score para mostrar el "Top 3" */
@@ -37,23 +48,26 @@ const { overline, title, button } = homeData.featured;
 
 	<div class="featured-products__grid js-featured-grid">
 		{
-			featured.map((product) => (
-				<div class="js-product-item">
-					<ProductCard
-						title={product.data.title}
-						description={product.data.description}
-						price={product.data.price}
-						category={product.data.category}
-						luxury_score={product.data.luxury_score}
-						image={getProductCover(product.id, product.data.title, product.data.image)}
-						href={`/catalogo/${product.id}/`}
-						inStock={product.data.inStock}
-						flavors={getActiveFlavors(product.id, product.data.flavorProposal).map((f) => f.name)}
-						flavorMode={product.data.flavorProposal?.mode}
-						mediaCount={getProductMedia(product.id, product.data.title).length}
-					/>
-				</div>
-			))
+			featured.map((product) => {
+				const isProductInStock = product.data.inStock && !outOfStockIds.includes(product.id);
+				return (
+					<div class="js-product-item">
+						<ProductCard
+							title={product.data.title}
+							description={product.data.description}
+							price={product.data.price}
+							category={product.data.category}
+							luxury_score={product.data.luxury_score}
+							image={getProductCover(product.id, product.data.title, product.data.image)}
+							href={`/catalogo/${product.id}/`}
+							inStock={isProductInStock}
+							flavors={getActiveFlavors(product.id, product.data.flavorProposal).map((f) => f.name)}
+							flavorMode={product.data.flavorProposal?.mode}
+							mediaCount={getProductMedia(product.id, product.data.title).length}
+						/>
+					</div>
+				);
+			})
 		}
 	</div>
 

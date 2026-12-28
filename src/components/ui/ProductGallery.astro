@@ -122,7 +122,10 @@ const hasMultiple = items.length > 1;
 				{items.map((item, idx) => (
 					<button
 						type="button"
-						class="product-gallery__thumb"
+						class:list={[
+							"product-gallery__thumb",
+							{ "product-gallery__thumb--out-of-stock": !inStock }
+						]}
 						data-gallery-thumb={idx}
 						data-active={idx === 0 ? "true" : "false"}
 						role="tab"
